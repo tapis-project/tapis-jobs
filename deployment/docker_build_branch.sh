@@ -101,7 +101,7 @@ echo "**** Unzipping $SVC_NAME.war to ${BUILD_DIR1}/${SVC_NAME} "
 unzip $BUILD_DIRT1/$SVC1_WAR.war -d ${BUILD_DIR1}/${SVC1_WAR}
 
 echo "**** Building docker image: $TAG_BRANCH1"
-docker build -f Dockerfile \
+docker build --pull -f Dockerfile \
    --build-arg SRVC_ROOT=${SVC1_WAR} --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT \
    --build-arg BUILD_TIME=$BUILD_TIME -t "${TAG_BRANCH1}" .
 
@@ -118,7 +118,7 @@ echo "**** Copying $SVC3_JAR to Dockerfile context"
 cp $BUILD_DIRT3/${SVC3_JAR} $BUILD_DIR3
 
 echo "**** Building docker image: $TAG_BRANCH3"
-docker build -f Dockerfile --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT --build-arg BUILD_TIME=$BUILD_TIME \
+docker build --pull -f Dockerfile --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT --build-arg BUILD_TIME=$BUILD_TIME \
     -t "${TAG_BRANCH3}" .
 
 echo "**** Removing jar from Docker build context"

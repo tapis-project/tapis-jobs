@@ -16,8 +16,9 @@ import static edu.utexas.tacc.tapis.jobs.worker.execjob.JobExecutionUtils.JOB_ZI
 import static edu.utexas.tacc.tapis.jobs.worker.execjob.JobExecutionUtils.JOB_ENV_FILE;
 import static edu.utexas.tacc.tapis.shared.utils.TapisUtils.alwaysSingleQuote;
 
-/** This class represents the bash compatible shell command used to launch an application
- * defined using runtime type of ZIP.
+/*
+ * This class represents the bash compatible shell command used to launch an application
+ * defined using runtime type of ZIP. For both BATCH and FORK type jobs.
  */
 public final class ZipRunCmd
  implements JobExecCmd
@@ -82,12 +83,11 @@ public final class ZipRunCmd
 
         // Build the single line command that will run the executable
         // START -----------------------------------------------------------------
-        // If FORK run in background
+        // Start the command text.
+        String prefix = job.getMpiOrCmdPrefixPadded(); // empty or string w/trailing space
+        buf.append(prefix);
+        // The actual app executable. If FORK run in background
         if (JobType.FORK.equals(job.getJobType())) buf.append("nohup ");
-        // ------ Start the command text.
-        var p = job.getMpiOrCmdPrefixPadded(); // empty or string w/trailing space
-        buf.append(p);
-        // The actual app executable.
         buf.append("./").append(alwaysSingleQuote(appExecPath));
         // ------ Append the application arguments.
         if (!StringUtils.isBlank(appArguments))

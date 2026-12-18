@@ -12,7 +12,7 @@
 #
 #   Tested with Docker version 18.06.0-ce
 ##########################################################################
-FROM tomcat:9.0-jdk21-temurin-noble
+FROM tomcat:9.0-jdk25-temurin-noble
 
 ARG VER
 ARG SRVC_ROOT

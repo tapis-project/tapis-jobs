@@ -2,7 +2,7 @@
 # tapis image for jobsapi services
 #
 # usage:
-#   docker build -f $BUILD_FILE --build-arg SRVC_WAR=jobs.war --build-arg VER=0.1 --build-arg GIT_COMMIT=1234 -t $TAG .
+#   docker build --pull -f $BUILD_FILE --build-arg SRVC_WAR=jobs.war --build-arg VER=0.1 --build-arg GIT_COMMIT=1234 -t $TAG .
 #
 #   ${pwd}          the root of the git repository working directory.
 #   $SRVC_WAR       the aloe service api being installed as a war file from target
@@ -12,7 +12,7 @@
 #
 #   Tested with Docker version 18.06.0-ce
 ##########################################################################
-FROM tomcat:9.0.99-jdk21-temurin-noble
+FROM tomcat:9.0-jdk25-temurin-noble
 
 ARG VER
 ARG SRVC_ROOT

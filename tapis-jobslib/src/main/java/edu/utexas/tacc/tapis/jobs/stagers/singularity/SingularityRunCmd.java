@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import edu.utexas.tacc.tapis.jobs.model.Job;
 import edu.utexas.tacc.tapis.jobs.model.submit.LogConfig;
 
+// Class to support jobs of type FORK singularity run
 public final class SingularityRunCmd 
  extends AbstractSingularityExecCmd
  implements ISingularityRun
@@ -31,8 +32,7 @@ public final class SingularityRunCmd
     public String generateExecCmd(Job job) 
     {
         // The generated wrapper script will contain a singularity run command:
-        //
-        //   singularity run [run options...] <container> [args] > tapisjob.out 2>&1 &
+        //   [cmdPrefix] singularity run [run options...] <container> [args] > tapisjob.out 2>&1 &
         
         // ------ Create the command buffer.
         final int capacity = 1024;
@@ -43,7 +43,8 @@ public final class SingularityRunCmd
         buf.append("# terminal sessions by nohup.  Send stdout and stderr to file.\n");
         buf.append("# Format: singularity run [options...] <container> [args] > tapisjob.out 2>&1 &\n");
         
-        buf.append("nohup singularity run");
+        String prefix = job.getMpiOrCmdPrefixPadded(); // empty or string w/trailing space
+        buf.append(prefix).append("nohup singularity run");
         buf.append(" --env-file ");
         buf.append(alwaysSingleQuote(getEnvFile()));
         

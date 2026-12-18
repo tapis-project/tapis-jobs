@@ -9,6 +9,17 @@ You may also reference live-docs based on the openapi specification here:
 https://tapis-project.github.io/live-docs
 
 ---------------------------------------------------------------------------
+## 26Q4.1 - 2027-??-??
+
+Incremental improvements, support cmdPrefix for singularity jobs of type FORK.
+
+### New features:
+- Support cmdPrefix for singularity jobs of type FORK.
+
+### Bug fixes:
+- None
+
+---------------------------------------------------------------------------
 ## 26Q4.0 - 2026-11-18
 
 Incremental improvements, improved error handling for SSH connection errors.
